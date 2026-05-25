@@ -1,22 +1,10 @@
 import express from "express";
 import serveIndex from "serve-index";
-import { WebSocketServer } from "ws";
+import wssEcho from "./routes/wss-echo.js";
+import wssChat from "./routes/wss-chat.js";
+import wssDraw from "./routes/wss-draw.js";
 const web_port = process.env.WEB_PORT || 3051;
 const app = express();
-
-const wss = new WebSocketServer({ noServer: true });
-
-wss.on("connection", (ws, req) => {
-  console.log(req.url);
-  console.log(req.headers.host);
-
-  const ip = req.socket.remoteAddress;
-  ws.send(`連線了, 你來自 ${ip}, 目前連線人數: ${wss.clients.size}`);
-
-  ws.on("message", (message) => {
-    ws.send(message.toString());
-  });
-});
 
 app.use(express.urlencoded({ extended: true }));
 
@@ -46,8 +34,16 @@ const server = app.listen(web_port, () => {
 
 server.on("upgrade", (req, socket, head) => {
   if (req.url.indexOf("/ws/echo") === 0) {
-    wss.handleUpgrade(req, socket, head, (ws) => {
-      wss.emit("connection", ws, req);
+    wssEcho.handleUpgrade(req, socket, head, (ws) => {
+      wssEcho.emit("connection", ws, req);
+    });
+  } else if (req.url.indexOf("/ws/chat") === 0) {
+    wssChat.handleUpgrade(req, socket, head, (ws) => {
+      wssChat.emit("connection", ws, req);
+    });
+  } else if (req.url.indexOf("/ws/draw") === 0) {
+    wssDraw.handleUpgrade(req, socket, head, (ws) => {
+      wssDraw.emit("connection", ws, req);
     });
   }
 });

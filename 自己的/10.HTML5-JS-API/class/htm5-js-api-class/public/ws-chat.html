@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button id="connectBtn">連線</button>
+    <br />
+    <input type="text" id="myInput" />
+    <button id="sendBtn" disabled>送出</button>
+    <br>
+    <textarea name="ta" id="ta" rows="36" cols="80"></textarea>
+
+
+    <script>
+      const connectBtn = document.querySelector("#connectBtn");
+      let socket;
+
+      connectBtn.addEventListener("click", (e) => {
+        if (socket?.readyState === WebSocket.OPEN) return;
+        socket = new WebSocket(`ws://${location.host}/ws/chat`);
+        socket.addEventListener("open", (e) => (sendBtn.disabled = false));
+        socket.addEventListener("close", (e) => (sendBtn.disabled = true));
+        socket.addEventListener("message", (e) => {
+          ta.value += `${e.data}\n`;
+        });
+      });
+      sendBtn.onclick = (e) => {
+        if (socket?.readyState === WebSocket.OPEN) {
+          socket.send(myInput.value);
+        }
+      };
+    </script>
+  </body>
+</html>

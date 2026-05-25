@@ -66,4 +66,74 @@ WebSocket :
 
 會在Network裡面的req裡面的Messages可以看到瀏覽器回傳狀態(是回傳嗎? 問ai)
 
-5/
+5/25上課:
+更改ws從index轉移到wss-echo.js
+
+refactor(重構):
+程式碼不動, 讓架構比較好管理,主管需要重視架構, 否則團隊很難推動
+
+socket.io(要用多人聊天室或一對一或個別聊天室可以用)
+
+this (指的是window)
+self (指的也是window)
+可以在devtools裡面的console直接打就會顯示
+
+=== Web Worker ===
+講義p.47
+(檔案example -C01,C02,C02,C04)
+
+JS在一個瀏覽器只有一條主執行緒: 
+分別是當執行一個事件的時候,能否去做其他事,
+以檔案為例: 
+1.沒worker :執行計算質數時,輸入欄不能輸入(得等計算結束才能做其他事, 其他東西都停擺)
+2.有worker :執行計算質數時,輸入欄可以輸入(邊計算邊做其他事)
+
+
+-- PWA ? --
+用React寫可以原生跨兩個平台(IOS/Android)
+
+(檔案example-manifest.webmanifest -JSON檔)
+
+網頁右上角跳出安裝應用程式
+用區域網路會不給你執行,(只給https用)
+用localhost可以做,(瀏覽器規定可提供測試用)
+
+
+
+-- ⽤ Cloudflare Tunnel 在本機開 HTTPS 測試環境 --
+
+Cloudflare Tunnel 提供 quick tunnel：免帳號、免費、⼀⾏指令，⾺上得到 https://<
+隨機名>.trycloudflare.com 網址，把流量導到你 localhost 上的 server。
+
+-- 附錄⼀:Geolocation 講義p56--
+-- (檔案H01,H02) --
+WebRTC
+要跑https才可以進行視訊互動
+localhost可以跑但沒辦法兩個人一起連
+(這個有安全上的問題)
+
+-- (檔案G01,G02) --
+抓使用者目前位置(座標)
+(也有安全性問題)
+
+-- 搭配地圖使用 (講義p56.57) --
+-- 檔案osm-01.html --
+替代⽅案:OpenStreetMap + Leaflet — 不必 API key、免費, 社群維護的開
+源圖資。範例專案另有 L010-basic.html 起的⼀系列檔案⽰範 Leaflet 的⽤法
+
+(example檔案L030)
+const options這邊(做設定問ai)
+timeout : 萬一裝置沒什麼回應,
+
+== OpenAi模型 ==
+大型模型:
+Ollama, OMLX
+
+(example 檔案 J01,J02)
+對AI下指令與規則
+
+index.js裡面有寫openAi的api
+也有安裝openAi套件
+
+為什麽對話後AI有的重點會給粗體字?
+前端有mark cdn, 會去做轉換
