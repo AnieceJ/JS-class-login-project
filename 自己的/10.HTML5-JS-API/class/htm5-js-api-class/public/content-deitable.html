@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      #info {
+        background-color: #00b7ff;
+      }
+      #info666 {
+        background-color: #24A892;
+      }
+      #info:focus {
+        background-color: #ffc44e;
+      }
+    </style>
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="info" contenteditable="true">123</div>
+    <div id="info666" contenteditable="true">666</div>
+  </body>
+  <script>
+    const storageKey = "my-content" ;
+    const info = document.querySelector("#info");
+    const info666 = document.querySelector("#info666")
+
+    const txt = localStorage.getItem(storageKey);
+    if(txt){
+      info.innerText = txt;
+    }
+
+    info.addEventListener("input", (event)=>{
+      console.log(event.target.HTML);
+      localStorage.setItem(storageKey, event.target.innerText);
+    })
+
+    info666.addEventListener("input", (event)=>{
+      console.log(event.target.HTML);
+      
+    })
+  </script>
+</html>

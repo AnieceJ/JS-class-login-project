@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>拖曳</title>
+    <style>
+      .rect {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        background-color: #a2eff6;
+        border: 1px solid gray;
+      }
+      .ball {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 60px;
+        background-color: #ee6f2f;
+        border: 1px solid black;
+        color: white;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="rect">
+      <div class="ball" draggable="true">77</div>
+    </div>
+    <div class="rect" style="left: 300px"></div>
+
+    <script>
+      const originalColor = "#a2eff6";
+      const enterColor = "yellow";
+      const ball = document.querySelector(".ball");
+
+      let dragTarget; // 拖拉的對象
+
+      const [, rect2] = document.querySelectorAll(".rect");
+
+      const handler = (e) => {
+        console.log(e.type);
+      };
+
+      ball.addEventListener("dragstart", (e) => {
+        // e.dataTransfer.setData()
+        dragTarget = e.currentTarget;
+      });
+      ball.addEventListener("dragend", (e) => {
+        dragTarget = null;
+      });
+
+      rect2.addEventListener("dragenter", (e) => {
+        e.currentTarget.style.backgroundColor = enterColor;
+      });
+      rect2.addEventListener("dragleave", (e) => {
+        e.currentTarget.style.backgroundColor = originalColor;
+      });
+      rect2.addEventListener("dragover", (e) => e.preventDefault());
+      rect2.addEventListener("drop", (e) => {
+        e.currentTarget.style.backgroundColor = originalColor;
+        if (dragTarget) {
+          const newOne = dragTarget.cloneNode(true);
+          newOne.removeAttribute("draggable");
+
+          e.currentTarget.append(newOne);
+          dragTarget = null;
+        }
+      });
+    </script>
+  </body>
+</html>

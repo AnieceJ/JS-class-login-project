@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const obj = {};
+      const objA = { name: "ken" };
+      const objB = { name: "john" };
+      // 給的 key 只要不是字串 ( 不是 Symbol ), 會自動轉換成字串
+      obj[objA] = 123;
+      obj[objB] = 456;
+
+      console.log(obj[objA]);
+    </script>
+  </body>
+</html>

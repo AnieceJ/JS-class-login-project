@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const obj = { name: "ken" };
+
+      const s1 = Symbol(); // 參照類型
+      const s2 = Symbol();
+      const s3 = Symbol("abc");
+      const s4 = Symbol("def");
+
+      obj[s3] = 123;
+
+      console.log(JSON.stringify(obj, null, 4));
+      console.log(obj[Symbol("abc")]);
+      console.log(obj[s3]);
+      console.log(Object.getOwnPropertyNames(obj)); // 取得所有 字串的 key
+      console.log(Object.getOwnPropertySymbols(obj)); // 取得所有 Symbol 的 key
+
+
+    </script>
+  </body>
+</html>

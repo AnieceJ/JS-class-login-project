@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div style="width: 300px">
+      <svg
+        style="width: 100%"
+        width="210mm"
+        height="297mm"
+        version="1.1"
+        viewBox="0 0 105 148"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          id="my_star"
+          transform="translate(29.153 10.933)"
+          d="m82.723 73.977-32.047 2.3229-16.254 27.716-12.112-29.761-31.383-6.894 24.561-20.716-3.1412-31.977 27.292 16.957 29.441-12.869-7.6938 31.196z"
+          stroke-width="6"
+          fill="yellow"
+          stroke="red"
+        />
+      </svg>
+    </div>
+    <script>
+      const my_star = document.querySelector("#my_star");
+
+      my_star.addEventListener("mouseover", (e) => {
+        my_star.setAttribute("fill", "blue");
+        my_star.setAttribute("stroke-width", "1");
+      });
+      my_star.addEventListener("mouseout", (e) => {
+        my_star.setAttribute("fill", "yellow");
+        my_star.setAttribute("stroke-width", "6");
+      });
+    </script>
+  </body>
+</html>

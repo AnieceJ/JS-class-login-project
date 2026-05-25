@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+      canvas {
+        border: 1px dashed green;
+      }
+    </style>
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="file" id="myFile" hidden accept="image/*" />
+    <button onclick="myFile.click()">繪製圖檔</button>
+    <img src="" alt="" id="my_img">
+    <script>
+      const img = document.querySelector("#my_img")
+
+      myFile.addEventListener("change", () => {
+        // 通常用在上傳圖檔的預覽(預覽圖檔)
+        img.src = URL.createObjectURL(myFile.files[0]); // 是同步的
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="info"></div>
+
+    <script>
+      // 回應伺服器index.js檔案
+      const es = new EventSource("/try-sse");
+
+      es.addEventListener("open", () => {
+        info.style.backgroundColor = "orange"; // 連上時改⾊
+      });
+      es.addEventListener("message", (e) => {
+        info.innerText = `${e.lastEventId}: ${e.data}`;
+      });
+      es.addEventListener("error", (e) => {
+        console.warn(e)
+      });
+    </script>
+  </body>
+</html>

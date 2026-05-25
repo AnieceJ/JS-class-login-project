@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="file" onchange="myChange(event)" />
+
+    <pre id="info"></pre>
+    <img src="" alt="" id="my_img" />
+
+    <script>
+      const myChange = (e) => {
+        const t = e.target;
+
+        const { name, size, type } = t.files[0];
+        console.log({ name, size, type });
+        const reader = new FileReader();
+
+        if (type.startsWith("image/")) {
+          // 處理圖檔
+          reader.addEventListener("load", () => {
+            my_img.src = reader.result;
+          });
+          reader.readAsDataURL(t.files[0]);
+        } else if (type.startsWith("text/")) {
+          // 處理文字檔
+          reader.addEventListener("load", () => {
+            info.innerText = reader.result;
+          });
+          reader.readAsText(t.files[0]);
+        }
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+base64 :
+把文字畫出來後轉換成圖檔
+
+外部軟體:
+Inkscape(繪圖軟體):可以拿來畫SVG向量圖
+
+Yahoo奇摩股市的K線圖每個都K棒都是SVG做的
+Cmoney是用canvas做的
+
+
+
+## 編碼, 加密, 雜湊 
+
+### 公開編碼
+
+  base64
+
+### 加解密
+
+  JWT: 需要加密和解密的 KEY
+  SSL (TLS): 非對稱加解密
+
+### 雜湊
+
+  不可逆
+  - md5
+  - sha1
+  - sha256
+  - bcrypt
+
+  這幾種不一樣。
+
+  加入購物車情境 :
+  1. 偷懶 : 存在localstorage跟session
+  缺點: 今天換台電腦購物車就看不到了(僅方便處理)
+  2. 存資料庫 : 要寫api, 相對比較複雜, 但加入購物車後登入會員就都能看到(直接串資料庫)
+  3. 尚未登入的狀況下, 使用者想要加入購物車可以用localstorage
+
+  session :
+  同一個url,看到的東西會不一樣,
+  session互動的過程,只有這個分頁,
+  除果開一個新的分頁,對他來說是不同的交談過程,是新的東西
+  總結:同一個分頁可以讀到session內容
+  如果存放的資料比較大,用戶關閉視窗,就清空
+  如果存比較大的資料存放很多次的話,localstorage就會爆掉
+
+  local storage :
+  存放時間很長,只要不主動刪除,就永遠存在
+  session Storage:
+  存放時間很短, 關閉分頁就消失, 而且「獨立在單一分頁中」，非常適合用在「不希望干擾到其他分頁」，或是「具有時效性、階段性」的操作流程。
+  這兩個存放的容量在每個網域都是5MB左右
+
+  老師問題：
+  session storage
+  cookie狀態裡的session
+  後端的session
+  這三者差在哪? (概念差不多)
+
+
+-- SSE & WebSocket --
+SSE :
+
+
+WebSocket :
+安裝套件 npm install ws
+
+會在Network裡面的req裡面的Messages可以看到瀏覽器回傳狀態(是回傳嗎? 問ai)
+
+5/

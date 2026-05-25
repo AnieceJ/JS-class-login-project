@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    canvas {
+      border: 1px dotted blue
+    }
+  </style>
+  <title>Document</title>
+</head>
+<body>
+  <canvas width="800" height="600"></canvas>
+</body>
+
+<script>
+  const canvas = document.querySelector('canvas')
+  const ctx = canvas.getContext('2d');
+
+  ctx.beginPath(); //重置設定, 開新路徑
+  ctx.moveTo(50, 50); //單位不給就是預設px //把畫筆提起來, 移動到50, 50
+  ctx.lineTo(200, 300);
+  ctx.lineTo(400, 50);
+  ctx.strokeStyle = "orange"; // CSS表示方式
+  ctx.lineWidth = 20;
+  ctx.stroke(); //沿路徑畫線
+</script>
+</html>

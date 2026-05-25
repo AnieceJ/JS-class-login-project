@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <style>
+      .rect {
+        position: relative;
+        width: 800px;
+        height: 600px;
+        background-color: lightcyan;
+        border: 1px solid black;
+      }
+      .ball {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: red;
+        border: 1px solid black;
+        border-radius: 50%;
+        pointer-events: none; /* 讓小球不會干擾滑鼠事件 */
+      }
+    </style>
+    <div class="rect"></div>
+    <button onclick="saveData()">儲存</button>
+
+    <script>
+      const data = []; // 存放畫圖的資料
+      const rect = document.querySelector(".rect");
+
+      const getRandomRGB = () => {
+        const n = Math.floor(256 ** 3 * Math.random()); // 顏⾊的數值
+        const s = n.toString(16); // // 顏⾊的數值轉換成 16 進位的字串
+        return "#" + s.padStart(6, "0");
+      };
+
+      const mDown = (e) => {
+        rect.addEventListener("mousemove", mMove);
+      };
+      const mUp = (e) => {
+        rect.removeEventListener("mousemove", mMove);
+      };
+      const mMove = (e) => {
+        const ball = document.createElement("div");
+        const size = 10 + Math.floor(21 * Math.random());
+        const x = e.offsetX - size / 2;
+        const y = e.offsetY - size / 2;
+        const color = getRandomRGB();
+
+        ball.classList.add("ball");
+        ball.style.width = `${size}px`;
+        ball.style.height = `${size}px`;
+        ball.style.left = `${x}px`;
+        ball.style.top = `${y}px`;
+        ball.style.backgroundColor = color;
+        rect.append(ball);
+        data.push({ size, x, y, color });
+      };
+
+      rect.addEventListener("mousedown", mDown);
+      window.addEventListener("mouseup", mUp);
+
+      const saveData = () => {
+        localStorage.setItem("my-draw", JSON.stringify(data));
+      };
+    </script>
+  </body>
+</html>

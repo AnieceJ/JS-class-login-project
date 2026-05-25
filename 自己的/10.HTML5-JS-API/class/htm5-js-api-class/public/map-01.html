@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const obj = { a: 12 };
+      const f = () => {};
+      const map = new Map(); // 成對的資料, key 不會重複
+
+      map.set("aa", "aaa");
+      map.set({}, "abc");
+      map.set(obj, "東西");
+
+      console.log(map.size);
+
+      map.set({}, "def");
+      map.set("aa", "bbb");
+      map.set(obj, "南北");
+      console.log(map.size);
+      console.log([...map.entries()]);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <style>
+      .rect {
+        position: relative;
+        width: 800px;
+        height: 600px;
+        background-color: lightcyan;
+        border: 1px solid black;
+      }
+      .ball {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background-color: red;
+        border: 1px solid black;
+        border-radius: 50%;
+        pointer-events: none; /* 讓小球不會干擾滑鼠事件 */
+      }
+    </style>
+    <div class="rect"></div>
+    <button onclick="startDraw()">由資料畫圖</button>
+
+    <script>
+      let data = []; // 存放畫圖的資料
+      let index = 0; // 畫到那個圖形
+      try {
+        const txt = localStorage.getItem("my-draw");
+        const d = JSON.parse(txt);
+        data = d;
+      } catch (error) {
+        console.warn(error);
+      }
+
+      const rect = document.querySelector(".rect");
+
+      const getRandomRGB = () => {
+        const n = Math.floor(256 ** 3 * Math.random()); // 顏⾊的數值
+        const s = n.toString(16); // // 顏⾊的數值轉換成 16 進位的字串
+        return "#" + s.padStart(6, "0");
+      };
+
+      const drawBall = () => {
+        const item = data[index];
+        if (!item) return; // 若為 undefined 就結束
+        index++;
+        const { size, x, y, color } = item;
+
+        const ball = document.createElement("div");
+
+        ball.classList.add("ball");
+        ball.style.width = `${size}px`;
+        ball.style.height = `${size}px`;
+        ball.style.left = `${x}px`;
+        ball.style.top = `${y}px`;
+        ball.style.backgroundColor = color;
+        rect.append(ball);
+        requestAnimationFrame(drawBall);
+      };
+
+      const startDraw = () => {
+        drawBall();
+      };
+    </script>
+  </body>
+</html>
